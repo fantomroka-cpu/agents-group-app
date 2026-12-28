@@ -1,7 +1,7 @@
 {
-  "name": "جروب الوكلاء — Muse · Antigravity · Instinct · Cue",
-  "short_name": "جروب الوكلاء",
-  "description": "تطبيق موبايل عربي يجمع Muse وAntigravity وInstinct وCue في جروب شات واحد وتنفيذ مهام مشتركة",
+  "name": "وكلاء ROKA",
+  "short_name": "وكلاء ROKA",
+  "description": "تطبيق موبايل عربي يجمع Muse وAntigravity وInstinct وCue وClaude وأي تطبيق جديد في جروب شات واحد وتنفيذ مهام مشتركة",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

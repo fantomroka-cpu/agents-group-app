@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="تطبيق موبايل عربي يجمع Muse وAntigravity وInstinct وCue في جروب شات واحد وتنفيذ مهام مشتركة" />
+  <meta name="description" content="تطبيق موبايل عربي يجمع Muse وAntigravity وInstinct وCue وClaude وأي تطبيق جديد في جروب شات واحد وتنفيذ مهام مشتركة" />
   <meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="جروب الوكلاء" />
+  <meta name="apple-mobile-web-app-title" content="وكلاء ROKA" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>جروب الوكلاء — Muse · Antigravity · Instinct · Cue</title>
+  <title>وكلاء ROKA — Muse · Antigravity · Instinct · Cue · Claude</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -23,13 +23,10 @@
       --muted: #5c6878;
       --primary: #0f172a;
       --primary-fg: #ffffff;
-      --muse: #2563eb;
-      --anti: #059669;
-      --instinct: #d97706;
-      --cue: #e11d48;
       --ok: #059669;
       --warn: #d97706;
       --err: #dc2626;
+      --accent: #2563eb;
       --radius: 16px;
       --nav-h: 64px;
     }
@@ -43,24 +40,21 @@
         --muted: #93a1b2;
         --primary: #f1f5f9;
         --primary-fg: #0f1419;
-        --muse: #60a5fa;
-        --anti: #34d399;
-        --instinct: #fbbf24;
-        --cue: #fb7185;
         --ok: #34d399;
         --warn: #fbbf24;
         --err: #f87171;
+        --accent: #60a5fa;
       }
     }
     [data-theme="light"] {
       --bg: #f4f6f9; --surface: #ffffff; --surface-2: #edf1f6; --border: #dce3ec;
       --text: #111827; --muted: #5c6878; --primary: #0f172a; --primary-fg: #ffffff;
-      --muse: #2563eb; --anti: #059669; --instinct: #d97706; --cue: #e11d48;
+      --ok: #059669; --warn: #d97706; --err: #dc2626; --accent: #2563eb;
     }
     [data-theme="dark"] {
       --bg: #0f1419; --surface: #171e26; --surface-2: #1f2833; --border: #2b3644;
       --text: #eef2f6; --muted: #93a1b2; --primary: #f1f5f9; --primary-fg: #0f1419;
-      --muse: #60a5fa; --anti: #34d399; --instinct: #fbbf24; --cue: #fb7185;
+      --ok: #34d399; --warn: #fbbf24; --err: #f87171; --accent: #60a5fa;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -84,13 +78,9 @@
     .cluster {
       width: 40px; height: 40px; border-radius: 13px;
       background: var(--surface); border: 1px solid var(--border);
-      display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 6px; flex-shrink: 0;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px; padding: 6px; flex-shrink: 0;
     }
-    .cluster span { border-radius: 99px; display: block; }
-    .dot-muse { background: var(--muse); }
-    .dot-antigravity { background: var(--anti); }
-    .dot-instinct { background: var(--instinct); }
-    .dot-cue { background: var(--cue); }
+    .cluster span { width: 8px; height: 8px; border-radius: 99px; display: block; }
     .brand h1 { margin: 0; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand p { margin: 0; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hdr-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
@@ -99,7 +89,7 @@
       background: var(--surface); border: 1px solid var(--border);
       font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px;
     }
-    .status-dot { width: 8px; height: 8px; border-radius: 99px; background: var(--muted); }
+    .status-dot { width: 8px; height: 8px; border-radius: 99px; background: var(--muted); flex-shrink: 0; }
     .status-dot.on { background: var(--ok); }
     .hidden { display: none !important; }
     .panel { flex: 1; padding: 12px 14px 96px; }
@@ -129,18 +119,16 @@
       width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
       font-weight: 700; font-size: 12px;
+      background: color-mix(in srgb, var(--c, #3b82f6) 16%, transparent);
+      color: var(--c, #3b82f6);
     }
-    .tint-muse { background: color-mix(in srgb, var(--muse) 15%, transparent); color: var(--muse); }
-    .tint-antigravity { background: color-mix(in srgb, var(--anti) 15%, transparent); color: var(--anti); }
-    .tint-instinct { background: color-mix(in srgb, var(--instinct) 16%, transparent); color: var(--instinct); }
-    .tint-cue { background: color-mix(in srgb, var(--cue) 16%, transparent); color: var(--cue); }
     .bubble { padding: 9px 12px; border-radius: 16px; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
     .bubble.user { background: var(--primary); color: var(--primary-fg); border-top-right-radius: 5px; }
-    .bubble.agent { background: var(--surface); border: 1px solid var(--border); border-top-left-radius: 5px; }
-    .bubble.muse { border-color: color-mix(in srgb, var(--muse) 34%, var(--border)); }
-    .bubble.antigravity { border-color: color-mix(in srgb, var(--anti) 34%, var(--border)); }
-    .bubble.instinct { border-color: color-mix(in srgb, var(--instinct) 34%, var(--border)); }
-    .bubble.cue { border-color: color-mix(in srgb, var(--cue) 34%, var(--border)); }
+    .bubble.agent {
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--c, var(--border)) 35%, var(--border));
+      border-top-left-radius: 5px;
+    }
     .bubble-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; }
     .bubble-head strong { font-weight: 700; }
     .bubble-text { margin: 0; font-size: 13px; white-space: pre-wrap; word-break: break-word; line-height: 1.5; }
@@ -175,6 +163,12 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 13px; display: flex; flex-direction: column; gap: 9px;
     }
+    .add-card {
+      border: 1.5px dashed var(--border); background: transparent;
+      align-items: center; justify-content: center; text-align: center;
+      min-height: 112px; color: var(--muted); gap: 6px;
+    }
+    .add-card strong { color: var(--text); font-size: 13px; }
     .section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .section-head h2 { margin: 0; font-size: 15px; font-weight: 700; }
     .section-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
@@ -186,18 +180,26 @@
     .btn-sec { background: var(--surface-2); color: var(--text); }
     .btn-out { background: var(--bg); border: 1px solid var(--border); color: var(--text); }
     .btn-danger { background: var(--bg); border: 1px solid var(--border); color: var(--err); }
+    .btn-tint {
+      background: color-mix(in srgb, var(--c, #3b82f6) 15%, transparent);
+      color: var(--c, #3b82f6);
+    }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
     .stat-box {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 8px 4px; text-align: center;
+      padding: 8px 4px; text-align: center; min-width: 0;
     }
-    .stat-box .num { font-size: 17px; font-weight: 700; margin-top: 2px; }
-    .stat-box .lbl { font-size: 11px; color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .stat-box .num { font-size: 16px; font-weight: 700; margin-top: 2px; }
+    .stat-box .lbl { font-size: 11px; color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .badge { padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; }
+    .badge-tint {
+      background: color-mix(in srgb, var(--c, #3b82f6) 15%, transparent);
+      color: var(--c, #3b82f6);
+    }
     .st-todo { background: var(--surface-2); color: var(--muted); }
     .st-doing { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
-    .st-handoff { background: color-mix(in srgb, var(--muse) 16%, transparent); color: var(--muse); }
+    .st-handoff { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
     .st-done { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
     .field {
       width: 100%; min-height: 40px; padding: 8px 11px; border-radius: 12px;
@@ -205,6 +207,12 @@
     }
     .field.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; direction: ltr; text-align: left; }
     .stack { display: flex; flex-direction: column; gap: 10px; }
+    .color-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .swatch {
+      width: 32px; height: 32px; border-radius: 99px; border: 2px solid transparent;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .swatch.selected { border-color: var(--text); transform: scale(1.08); }
     .nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
       height: var(--nav-h); background: var(--surface); border-top: 1px solid var(--border);
@@ -231,13 +239,13 @@
       border-top-left-radius: 24px; border-top-right-radius: 24px;
       border-top: 1px solid var(--border);
       padding: 16px 14px max(16px, env(safe-area-inset-bottom));
-      display: flex; flex-direction: column; gap: 10px;
+      display: flex; flex-direction: column; gap: 10px; max-height: 90dvh; overflow-y: auto;
     }
     .sheet-head { display: flex; align-items: center; justify-content: space-between; }
     .sheet-head h3 { margin: 0; font-size: 15px; font-weight: 700; }
     .icon-btn {
       width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--bg); display: flex; align-items: center; justify-content: center;
+      background: var(--bg); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .toast {
       position: fixed; top: 60px; left: 50%; transform: translateX(-50%); z-index: 50;
@@ -253,15 +261,10 @@
   <div class="app">
     <header class="header">
       <div class="brand">
-        <div class="cluster" aria-hidden="true">
-          <span class="dot-muse"></span>
-          <span class="dot-antigravity"></span>
-          <span class="dot-instinct"></span>
-          <span class="dot-cue"></span>
-        </div>
+        <div class="cluster" id="headerCluster" aria-hidden="true"></div>
         <div style="min-width:0">
-          <h1>جروب الوكلاء الـ ٤</h1>
-          <p>Muse · Antigravity · Instinct · Cue</p>
+          <h1 id="headerTitle">وكلاء ROKA</h1>
+          <p id="headerSub">Muse · Antigravity · Instinct · Cue · Claude</p>
         </div>
       </div>
       <div class="hdr-actions">
@@ -306,16 +309,17 @@
         <button class="btn btn-primary" type="button" onclick="openTaskSheet()">+ مهمة</button>
       </div>
       <div id="taskFilterRow" class="strip" style="padding:0 0 8px;border:none"></div>
-      <div id="taskStatsBar" class="grid-4"></div>
+      <div id="taskStatsBar" class="stats-grid"></div>
       <div id="taskList" class="stack"></div>
     </section>
 
     <section id="tab-agents" class="panel hidden">
       <div class="section-head">
         <div>
-          <h2>الوكلاء والذاكرة المشتركة</h2>
-          <p>افتح أي وكيل أو انسخ أمر انضمامه للجروب</p>
+          <h2>الوكلاء والتطبيقات</h2>
+          <p>افتح أي تطبيق أو أضف تطبيق جديد للجروب</p>
         </div>
+        <button class="btn btn-primary" type="button" onclick="openAddAppSheet()">+ تطبيق</button>
       </div>
       <div id="agentGrid" class="grid-2" style="margin-bottom:12px"></div>
       <div class="card" style="margin-bottom:12px">
@@ -327,7 +331,7 @@
       </div>
       <div class="section-head" style="margin-bottom:8px">
         <h2 style="font-size:13px">أوامر جاهزة للجروب</h2>
-        <button type="button" style="color:var(--muse);font-size:12px;font-weight:700" onclick="openSnippetSheet()">+ أمر</button>
+        <button type="button" style="color:var(--accent);font-size:12px;font-weight:700" onclick="openSnippetSheet()">+ أمر</button>
       </div>
       <div id="snippetList" class="stack"></div>
     </section>
@@ -363,8 +367,11 @@
           <p id="ghStatusMsg" class="muted" style="margin:0">التوكن محفوظ على جهازك فقط ويُرسل مباشرة لـ api.github.com.</p>
         </div>
         <div class="card">
-          <strong style="font-size:13px">روابط الوكلاء و Webhooks اختيارية</strong>
-          <p class="muted" style="margin:0">أي وكيل تضيف له Webhook URL يوصله POST تلقائي وتنضاف إجابته للجروب لو رجّع <code>{ reply }</code>.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong style="font-size:13px">روابط التطبيقات و Webhooks اختيارية</strong>
+            <button type="button" class="btn btn-sec" style="min-height:32px;padding:0 10px" onclick="openAddAppSheet()">+ تطبيق</button>
+          </div>
+          <p class="muted" style="margin:0">أي تطبيق تضيف له Webhook URL يوصله POST تلقائي وتنضاف إجابته للجروب لو رجّع <code>{ reply }</code>.</p>
           <div id="agentSettingsRows" class="stack"></div>
           <button type="button" class="btn btn-primary" onclick="saveAgentSettings()">حفظ الروابط والـ Webhooks</button>
         </div>
@@ -388,18 +395,31 @@
       </div>
     </nav>
 
+    <!-- Add Custom App / Agent Sheet -->
+    <div id="appSheet" class="backdrop hidden" onclick="if(event.target===this) closeSheet('appSheet')">
+      <div class="sheet">
+        <div class="sheet-head"><h3>إضافة تطبيق أو وكيل جديد</h3><button class="icon-btn" onclick="closeSheet('appSheet')">✕</button></div>
+        <p class="muted" style="margin:0">هيظهر فوراً جوه الجروب والمنشنات والمهام وتقدر تفتحه أو تسلمله مهام بضغطة.</p>
+        <input id="newAppName" class="field" placeholder="اسم التطبيق (مثال: ChatGPT، Gemini، Perplexity، Notion)" />
+        <input id="newAppRole" class="field" placeholder="دوره في الجروب (مثال: بحث · تلخيص · كتابة)" />
+        <input id="newAppUrl" class="field mono" placeholder="https://chatgpt.com/" />
+        <input id="newAppWebhook" class="field mono" placeholder="Webhook URL (اختياري)" />
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span class="muted">اختار لون مميز</span>
+          <div id="colorPicker" class="color-row"></div>
+        </div>
+        <button class="btn btn-primary" type="button" onclick="saveNewApp()">إضافة للجروب</button>
+      </div>
+    </div>
+
+    <!-- Task Sheet -->
     <div id="taskSheet" class="backdrop hidden" onclick="if(event.target===this) closeSheet('taskSheet')">
       <div class="sheet">
         <div class="sheet-head"><h3 id="taskSheetTitle">مهمة جديدة</h3><button class="icon-btn" onclick="closeSheet('taskSheet')">✕</button></div>
         <input id="taskTitleInput" class="field" placeholder="عنوان المهمة المشتركة" />
         <textarea id="taskNotesInput" class="field" rows="3" placeholder="تفاصيل التنفيذ..."></textarea>
         <div class="grid-2">
-          <select id="taskAgentInput" class="field">
-            <option value="muse">Muse (ميوز)</option>
-            <option value="antigravity">Antigravity</option>
-            <option value="instinct">Instinct (إنستنكت)</option>
-            <option value="cue">Cue (كيو)</option>
-          </select>
+          <select id="taskAgentInput" class="field"></select>
           <select id="taskStatusInput" class="field">
             <option value="todo">جديد</option>
             <option value="doing">شغال عليه</option>
@@ -415,25 +435,21 @@
       </div>
     </div>
 
+    <!-- Snippet Sheet -->
     <div id="snippetSheet" class="backdrop hidden" onclick="if(event.target===this) closeSheet('snippetSheet')">
       <div class="sheet">
         <div class="sheet-head"><h3>أمر جاهز جديد</h3><button class="icon-btn" onclick="closeSheet('snippetSheet')">✕</button></div>
         <input id="snippetTitleInput" class="field" placeholder="اسم الأمر" />
-        <select id="snippetAgentInput" class="field">
-          <option value="all">@الكل</option>
-          <option value="muse">@Muse</option>
-          <option value="antigravity">@Antigravity</option>
-          <option value="instinct">@Instinct</option>
-          <option value="cue">@Cue</option>
-        </select>
+        <select id="snippetAgentInput" class="field"></select>
         <textarea id="snippetBodyInput" class="field" rows="3" placeholder="نص الأمر..."></textarea>
         <button class="btn btn-primary" type="button" onclick="saveSnippet()">حفظ</button>
       </div>
     </div>
 
+    <!-- Relay Sheet -->
     <div id="relaySheet" class="backdrop hidden" onclick="if(event.target===this) closeSheet('relaySheet')">
       <div class="sheet">
-        <div class="sheet-head"><h3>إرسال الرسالة لوكيل</h3><button class="icon-btn" onclick="closeSheet('relaySheet')">✕</button></div>
+        <div class="sheet-head"><h3>إرسال الرسالة لوكيل / تطبيق</h3><button class="icon-btn" onclick="closeSheet('relaySheet')">✕</button></div>
         <div id="relayPreview" class="field" style="max-height:96px;overflow:auto;white-space:pre-wrap;font-size:12px"></div>
         <div id="relayButtons" class="grid-2"></div>
         <button class="btn btn-out" type="button" onclick="shareRelay()">مشاركة عبر تطبيقات الموبايل</button>
@@ -445,42 +461,55 @@
 
   <script>
     const KEY = 'agents_group_pwa_v1';
-    const AGENTS = {
-      muse: { id:'muse', name:'Muse', ar:'ميوز', init:'M', role:'أفكار · خطط · متصفح سحابي', url:'https://muse.ai/', next:'antigravity' },
-      antigravity: { id:'antigravity', name:'Antigravity', ar:'أنتي جرافيتي', init:'A', role:'برمجة · بناء تطبيقات · تنفيذ', url:'https://antigravity.google/', next:'instinct' },
-      instinct: { id:'instinct', name:'Instinct', ar:'إنستنكت', init:'I', role:'رسائل · متابعة · تنفيذ يومي', url:'https://instinct.com/', next:'cue' },
-      cue: { id:'cue', name:'Cue', ar:'كيو', init:'C', role:'هوية · إيميل · هاتف · روتين', url:'https://cue.im/', next:'muse' }
-    };
+    const PALETTE = ['#3b82f6', '#10b981', '#f59e0b', '#f43f5e', '#d97757', '#8b5cf6', '#06b6d4', '#64748b'];
+
+    const BASE_AGENTS = [
+      { id:'muse', name:'Muse', ar:'ميوز', init:'M', role:'أفكار · خطط · متصفح سحابي', url:'https://muse.ai/', color:'#3b82f6', builtin:true },
+      { id:'antigravity', name:'Antigravity', ar:'أنتي جرافيتي', init:'A', role:'برمجة · بناء تطبيقات · تنفيذ', url:'https://antigravity.google/', color:'#10b981', builtin:true },
+      { id:'instinct', name:'Instinct', ar:'إنستنكت', init:'I', role:'رسائل · متابعة · تنفيذ يومي', url:'https://instinct.com/', color:'#f59e0b', builtin:true },
+      { id:'cue', name:'Cue', ar:'كيو', init:'C', role:'هوية · إيميل · هاتف · روتين', url:'https://cue.im/', color:'#f43f5e', builtin:true },
+      { id:'claude', name:'Claude', ar:'كلود', init:'CL', role:'تحليل · كتابة · مراجعة كود', url:'https://claude.ai/', color:'#d97757', builtin:true }
+    ];
+
     const ST = {
       todo: { label:'جديد', cls:'st-todo', next:'doing' },
       doing: { label:'شغال عليه', cls:'st-doing', next:'handoff' },
       handoff: { label:'جاهز للتسليم', cls:'st-handoff', next:'done' },
       done: { label:'مكتمل', cls:'st-done', next:'todo' }
     };
-    const SENDERS = ['user', 'muse', 'antigravity', 'instinct', 'cue'];
 
     function defaults() {
       const now = Date.now();
       const t = (m) => new Date(m).toLocaleTimeString('ar-EG', { hour:'2-digit', minute:'2-digit' });
       return {
         theme: '',
-        links: { muse:'https://muse.ai/', antigravity:'https://antigravity.google/', instinct:'https://instinct.com/', cue:'https://cue.im/' },
-        webhooks: { muse:'', antigravity:'', instinct:'', cue:'' },
-        sharedContext: 'احنا فريق واحد من ٤ وكلاء (Muse، Antigravity، Instinct، Cue) بنشتغل في جروب واحد عبر GROUP_CHAT.md.\nممنوع حفظ أي كلمات مرور أو أسرار في الملفات.',
+        customAgents: [],
+        links: {
+          muse:'https://muse.ai/',
+          antigravity:'https://antigravity.google/',
+          instinct:'https://instinct.com/',
+          cue:'https://cue.im/',
+          claude:'https://claude.ai/'
+        },
+        webhooks: { muse:'', antigravity:'', instinct:'', cue:'', claude:'' },
+        sharedContext: 'احنا فريق واحد من الوكلاء (Muse، Antigravity، Instinct، Cue، Claude وأي تطبيق نضيفه) بنشتغل في جروب واحد عبر GROUP_CHAT.md.\nممنوع حفظ أي كلمات مرور أو أسرار في الملفات.',
         messages: [
-          { id:'m1', sender:'user', target:'all', text:'أهلاً يا فريق 👋 عاوزين نخطط وننفذ مهامنا مع بعض هنا في الجروب.', time:t(now-240000), ts:now-240000 },
-          { id:'m2', sender:'muse', target:'antigravity', text:'هجهّز الأفكار والخطة وأسلمها لـ @Antigravity للتنفيذ التقني.', time:t(now-180000), ts:now-180000 },
-          { id:'m3', sender:'antigravity', target:'instinct', text:'جاهز أبني التطبيق وأسلّم النسخة لـ @Instinct يتابعها يومياً.', time:t(now-120000), ts:now-120000 },
-          { id:'m4', sender:'cue', target:'all', text:'وأنا هدير الإيميلات والمكالمات والروتين الأسبوعي للفريق.', time:t(now-60000), ts:now-60000 }
+          { id:'m1', sender:'user', target:'all', text:'أهلاً يا فريق 👋 عاوزين نخطط وننفذ مهامنا مع بعض هنا في الجروب.', time:t(now-300000), ts:now-300000 },
+          { id:'m2', sender:'muse', target:'antigravity', text:'هجهّز الأفكار والخطة وأسلمها لـ @Antigravity للتنفيذ التقني.', time:t(now-240000), ts:now-240000 },
+          { id:'m3', sender:'claude', target:'all', text:'وأنا معاكم يا شباب! أقدر أراجع الأفكار والكود وأصيغ المحتوى والخطط بوضوح قبل التنفيذ.', time:t(now-180000), ts:now-180000 },
+          { id:'m4', sender:'antigravity', target:'instinct', text:'جاهز أبني التطبيق وأسلّم النسخة لـ @Instinct يتابعها يومياً.', time:t(now-120000), ts:now-120000 },
+          { id:'m5', sender:'cue', target:'all', text:'وأنا هدير الإيميلات والمكالمات والروتين الأسبوعي للفريق.', time:t(now-60000), ts:now-60000 }
         ],
         tasks: [
           { id:'t1', title:'مواصفات الميزات الأساسية', notes:'٥ ميزات مرتبة حسب الأولوية', agent:'muse', status:'doing' },
-          { id:'t2', title:'واجهة الموبايل PWA', notes:'تعمل أوفلاين وتدعم RTL', agent:'antigravity', status:'handoff' },
-          { id:'t3', title:'تذكير يومي بمتابعة الجروب', notes:'مراجعة GROUP_CHAT.md مساءً', agent:'instinct', status:'todo' },
-          { id:'t4', title:'ملخص إيميل أسبوعي', notes:'تجميع ما تم والمهام المفتوحة', agent:'cue', status:'todo' }
+          { id:'t2', title:'مراجعة الفكرة وصياغة المتطلبات', notes:'تحليل واضح قبل بدء التنفيذ', agent:'claude', status:'todo' },
+          { id:'t3', title:'واجهة الموبايل PWA', notes:'تعمل أوفلاين وتدعم RTL', agent:'antigravity', status:'handoff' },
+          { id:'t4', title:'تذكير يومي بمتابعة الجروب', notes:'مراجعة GROUP_CHAT.md مساءً', agent:'instinct', status:'todo' },
+          { id:'t5', title:'ملخص إيميل أسبوعي', notes:'تجميع ما تم والمهام المفتوحة', agent:'cue', status:'todo' }
         ],
         snippets: [
-          { id:'s1', agent:'all', title:'تحديث حالة الفريق', body:'كل وكيل يراجع GROUP_CHAT.md ويرد: خلصت إيه؟ شغال على إيه؟ محتاج مين؟' }
+          { id:'s1', agent:'all', title:'تحديث حالة الفريق', body:'كل وكيل يراجع GROUP_CHAT.md ويرد: خلصت إيه؟ شغال على إيه؟ محتاج مين؟' },
+          { id:'s2', agent:'claude', title:'مراجعة وتحسين مع Claude', body:'راجع الكلام ده كخبير وطلّعلي نسخة أوضح وأبسط مع نقاط التحسين الأساسية.' }
         ],
         gh: { repo:'', branch:'main', path:'GROUP_CHAT.md', token:'' }
       };
@@ -490,14 +519,30 @@
       try {
         const p = JSON.parse(localStorage.getItem(KEY) || 'null');
         const d = defaults();
-        return p ? { ...d, ...p, links:{...d.links,...(p.links||{})}, webhooks:{...d.webhooks,...(p.webhooks||{})}, gh:{...d.gh,...(p.gh||{})} } : d;
+        if (!p) return d;
+        return {
+          ...d, ...p,
+          customAgents: Array.isArray(p.customAgents) ? p.customAgents : [],
+          links: { ...d.links, ...(p.links || {}) },
+          webhooks: { ...d.webhooks, ...(p.webhooks || {}) },
+          gh: { ...d.gh, ...(p.gh || {}) }
+        };
       } catch { return defaults(); }
     })();
 
-    if (state.theme) document.documentElement.setAttribute('data-theme', state.theme);
-    let activeTab = 'chat', chatFilter = 'all', taskFilter = 'all', sender = 'user', target = 'all', editTaskId = null, relayId = null, toastT = null;
+    const allAgents = () => [...BASE_AGENTS, ...(state.customAgents || [])];
+    const getAgent = (id) => allAgents().find(a => a.id === id);
+    const nextAgentOf = (id) => {
+      const list = allAgents();
+      const idx = list.findIndex(a => a.id === id);
+      return list[(idx + 1) % list.length];
+    };
 
-    const persist = () => { localStorage.setItem(KEY, JSON.stringify(state)); updateBadges(); };
+    if (state.theme) document.documentElement.setAttribute('data-theme', state.theme);
+    let activeTab = 'chat', chatFilter = 'all', taskFilter = 'all', sender = 'user', target = 'all';
+    let editTaskId = null, relayId = null, toastT = null, pickedColor = PALETTE[5];
+
+    const persist = () => { localStorage.setItem(KEY, JSON.stringify(state)); updateHeader(); };
     const esc = (s) => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     const safeUrl = (u) => !u ? '#' : (/^(https?:\/\/|tel:|sms:|mailto:|whatsapp:\/\/)/i.test(u.trim()) ? u.trim() : 'https://' + u.trim());
     function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.add('hidden'), 2200); }
@@ -515,6 +560,31 @@
     }
     function autoGrow(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 110) + 'px'; }
     function closeSheet(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function populateAgentSelects() {
+      const list = allAgents();
+      const opts = list.map(a => `<option value="${esc(a.id)}">${esc(a.name)}${a.ar ? ' ('+esc(a.ar)+')' : ''}</option>`).join('');
+      const taskSel = document.getElementById('taskAgentInput');
+      if (taskSel) taskSel.innerHTML = opts;
+      const snipSel = document.getElementById('snippetAgentInput');
+      if (snipSel) snipSel.innerHTML = `<option value="all">@الكل</option>` + list.map(a => `<option value="${esc(a.id)}">@${esc(a.name)}</option>`).join('');
+    }
+
+    function updateHeader() {
+      const list = allAgents();
+      document.getElementById('headerTitle').textContent = `وكلاء ROKA (${list.length})`;
+      document.getElementById('headerSub').textContent = list.map(a => a.name).join(' · ');
+      document.getElementById('headerCluster').innerHTML = list.slice(0, 6).map(a => `<span style="background:${esc(a.color)}"></span>`).join('');
+      const open = state.tasks.filter(t => t.status !== 'done').length;
+      const b = document.getElementById('tasksNavBadge');
+      b.textContent = open; b.classList.toggle('hidden', open === 0);
+      const ok = !!(state.gh.repo && state.gh.token);
+      document.getElementById('syncDot').classList.toggle('on', ok);
+      document.getElementById('syncLabel').textContent = ok ? 'GitHub' : 'محلي';
+      const gb = document.getElementById('ghBadge');
+      if (gb) { gb.textContent = ok ? 'جاهز' : 'غير مربوط'; gb.className = 'badge ' + (ok ? 'st-done' : 'st-todo'); }
+    }
+
     function switchTab(tab) {
       activeTab = tab;
       document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
@@ -526,38 +596,55 @@
       if (tab === 'sync') renderSync();
     }
 
+    /* ---------- TAB 1: GROUP CHAT ---------- */
     function renderChat() {
-      const ids = ['all', 'muse', 'antigravity', 'instinct', 'cue'];
-      document.getElementById('chatFilterBar').innerHTML = ids.map(id =>
-        `<button class="chip ${chatFilter===id?'active':''}" onclick="chatFilter='${id}';renderChat()">${id==='all'?'الكل':AGENTS[id].name}</button>`
-      ).join('');
+      const list = allAgents();
+      if (chatFilter !== 'all' && !getAgent(chatFilter)) chatFilter = 'all';
+      if (target !== 'all' && !getAgent(target)) target = 'all';
+      if (sender !== 'user' && !getAgent(sender)) sender = 'user';
+
+      document.getElementById('chatFilterBar').innerHTML = [
+        `<button class="chip ${chatFilter==='all'?'active':''}" onclick="chatFilter='all';renderChat()">الكل</button>`,
+        ...list.map(a => `<button class="chip ${chatFilter===a.id?'active':''}" onclick="chatFilter='${esc(a.id)}';renderChat()"><span class="status-dot" style="background:${esc(a.color)}"></span>${esc(a.name)}</button>`)
+      ].join('');
+
       const dot = document.getElementById('senderDot'), lbl = document.getElementById('senderLabel');
       if (sender === 'user') { dot.style.background = 'var(--primary)'; lbl.textContent = 'أنت'; }
-      else { dot.style.background = `var(--${sender==='antigravity'?'anti':sender})`; lbl.textContent = 'رد ' + AGENTS[sender].name; }
-      document.getElementById('mentionChips').innerHTML = ids.map(id =>
-        `<button class="chip ${target===id?'active':''}" onclick="target='${id}';renderChat()">${id==='all'?'@الكل':'@'+AGENTS[id].name}</button>`
-      ).join('');
-      const list = state.messages.filter(m => chatFilter==='all' || m.sender===chatFilter || m.target===chatFilter || m.target==='all');
-      document.getElementById('chatMessages').innerHTML = list.map(m => {
+      else { const sa = getAgent(sender); dot.style.background = sa.color; lbl.textContent = 'رد ' + sa.name; }
+
+      document.getElementById('mentionChips').innerHTML = [
+        `<button class="chip ${target==='all'?'active':''}" onclick="target='all';renderChat()">@الكل</button>`,
+        ...list.map(a => `<button class="chip ${target===a.id?'active':''}" onclick="target='${esc(a.id)}';renderChat()">@${esc(a.name)}</button>`)
+      ].join('');
+
+      const msgs = state.messages.filter(m => chatFilter==='all' || m.sender===chatFilter || m.target===chatFilter || m.target==='all');
+      document.getElementById('chatMessages').innerHTML = msgs.map(m => {
         if (m.sender === 'system') return `<div class="msg-row sys"><span class="sys-pill">${esc(m.text)}</span></div>`;
-        const isU = m.sender === 'user', a = isU ? null : AGENTS[m.sender];
-        const to = m.target === 'all' ? '@الكل' : (AGENTS[m.target] ? '@' + AGENTS[m.target].name : '');
+        const isU = m.sender === 'user', a = isU ? null : (getAgent(m.sender) || { id:m.sender, name:m.sender, init:'?', color:'#64748b' });
+        const targetObj = m.target === 'all' ? null : getAgent(m.target);
+        const to = m.target === 'all' ? '@الكل' : (targetObj ? '@' + targetObj.name : '');
+        const cStyle = isU ? '' : `style="--c:${esc(a.color)}"`;
         return `<div class="msg-row ${isU?'user':'agent'}"><div class="msg-wrap">
-          ${!isU ? `<div class="avatar tint-${a.id}">${a.init}</div>` : ''}
-          <div class="bubble ${isU?'user':'agent '+a.id}">
-            <div class="bubble-head"><strong>${isU?'أنت':a.name}</strong><span>${to?'← '+to:''}</span></div>
+          ${!isU ? `<div class="avatar" ${cStyle}>${esc(a.init)}</div>` : ''}
+          <div class="bubble ${isU?'user':'agent'}" ${cStyle}>
+            <div class="bubble-head"><strong>${isU?'أنت':esc(a.name)}</strong><span>${to?'← '+esc(to):''}</span></div>
             <p class="bubble-text">${esc(m.text)}</p>
             <div class="bubble-foot"><span>${esc(m.time||'')}</span>
               <div class="bubble-actions">
-                <button onclick="openRelay('${m.id}')">إرسال لوكيل</button>
-                <button onclick="msgToTask('${m.id}')">+ مهمة</button>
+                <button onclick="openRelay('${esc(m.id)}')">إرسال لوكيل</button>
+                <button onclick="msgToTask('${esc(m.id)}')">+ مهمة</button>
               </div>
             </div>
           </div>
         </div></div>`;
       }).join('') || `<div class="muted" style="text-align:center;padding:30px">مفيش رسائل لسه</div>`;
     }
-    function cycleSender() { sender = SENDERS[(SENDERS.indexOf(sender)+1)%SENDERS.length]; renderChat(); }
+
+    function cycleSender() {
+      const senders = ['user', ...allAgents().map(a => a.id)];
+      sender = senders[(senders.indexOf(sender) + 1) % senders.length];
+      renderChat();
+    }
     function handleChatKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); } }
     function sendChatMessage() {
       const inp = document.getElementById('chatInput'), txt = inp.value.trim();
@@ -567,11 +654,12 @@
       state.messages.push(msg); inp.value = ''; inp.style.height = 'auto';
       persist(); renderChat(); window.scrollTo({ top: document.body.scrollHeight, behavior:'smooth' });
       if (sender === 'user') {
-        const recips = target === 'all' ? Object.keys(AGENTS) : [target];
+        const recips = target === 'all' ? allAgents().map(a => a.id) : [target];
         recips.forEach(r => { if (state.webhooks[r]) callWebhook(r, state.webhooks[r], msg); });
       }
     }
     async function callWebhook(agentId, url, msg) {
+      const ag = getAgent(agentId); if (!ag) return;
       try {
         const res = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'},
           body: JSON.stringify({ room:'agents-group', from:'user', to:agentId, message:msg.text, sharedContext:state.sharedContext, openTasks:state.tasks.filter(t=>t.agent===agentId&&t.status!=='done') }) });
@@ -579,83 +667,91 @@
         if (d && (d.reply || d.text || d.message)) {
           const now = Date.now();
           state.messages.push({ id:'m_w_'+now+'_'+agentId, sender:agentId, target:'all', text:String(d.reply||d.text||d.message), time:new Date(now).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}), ts:now });
-          persist(); if (activeTab === 'chat') renderChat(); toast(`رد تلقائي من ${AGENTS[agentId].name}`);
+          persist(); if (activeTab === 'chat') renderChat(); toast(`رد تلقائي من ${ag.name}`);
         }
-      } catch { toast(`تعذّر Webhook لـ ${AGENTS[agentId].name}`); }
+      } catch { toast(`تعذّر Webhook لـ ${ag.name}`); }
     }
     function openRelay(id) {
       relayId = id; const m = state.messages.find(x => x.id === id); if (!m) return;
       document.getElementById('relayPreview').textContent = m.text;
-      document.getElementById('relayButtons').innerHTML = Object.values(AGENTS).map(a =>
-        `<button class="btn tint-${a.id}" onclick="doRelay('${a.id}')">نسخ + فتح ${a.name}</button>`
+      document.getElementById('relayButtons').innerHTML = allAgents().map(a =>
+        `<button class="btn btn-tint" style="--c:${esc(a.color)}" onclick="doRelay('${esc(a.id)}')">نسخ + فتح ${esc(a.name)}</button>`
       ).join('');
       document.getElementById('relaySheet').classList.remove('hidden');
     }
     async function doRelay(toId) {
-      const m = state.messages.find(x => x.id === relayId); if (!m) return;
-      await copyText(`[جروب الوكلاء ← @${AGENTS[toId].name}]\n${m.text}`, `اتنسخت لـ ${AGENTS[toId].name}`);
+      const m = state.messages.find(x => x.id === relayId), a = getAgent(toId);
+      if (!m || !a) return;
+      await copyText(`[وكلاء ROKA ← @${a.name}]\n${m.text}`, `اتنسخت لـ ${a.name}`);
       closeSheet('relaySheet');
-      window.open(safeUrl(state.links[toId] || AGENTS[toId].url), '_blank', 'noopener,noreferrer');
+      window.open(safeUrl(state.links[toId] || a.url), '_blank', 'noopener,noreferrer');
     }
     async function shareRelay() {
       const m = state.messages.find(x => x.id === relayId); if (!m) return;
-      if (navigator.share) { try { await navigator.share({ title:'جروب الوكلاء', text:m.text }); return; } catch {} }
+      if (navigator.share) { try { await navigator.share({ title:'وكلاء ROKA', text:m.text }); return; } catch {} }
       copyText(m.text, 'تم النسخ للمشاركة');
     }
     function msgToTask(id) {
       const m = state.messages.find(x => x.id === id); if (!m) return;
-      editTaskId = null;
+      editTaskId = null; populateAgentSelects();
       document.getElementById('taskSheetTitle').textContent = 'تحويل لمهمة مشتركة';
       document.getElementById('taskTitleInput').value = m.text.slice(0, 52);
       document.getElementById('taskNotesInput').value = m.text;
-      document.getElementById('taskAgentInput').value = m.target !== 'all' ? m.target : (m.sender !== 'user' ? m.sender : 'muse');
+      const defaultAgent = (m.target !== 'all' && getAgent(m.target)) ? m.target : (m.sender !== 'user' && getAgent(m.sender) ? m.sender : allAgents()[0].id);
+      document.getElementById('taskAgentInput').value = defaultAgent;
       document.getElementById('taskStatusInput').value = 'todo';
       document.getElementById('taskPostToChat').checked = false;
       document.getElementById('taskSheet').classList.remove('hidden');
     }
 
+    /* ---------- TAB 2: TASKS ---------- */
     function renderTasks() {
-      const filters = [{id:'all',l:'الكل'},{id:'muse',l:'Muse'},{id:'antigravity',l:'Antigravity'},{id:'instinct',l:'Instinct'},{id:'cue',l:'Cue'},{id:'handoff',l:'جاهز للتسليم'},{id:'done',l:'مكتمل'}];
+      const list = allAgents();
+      if (taskFilter !== 'all' && taskFilter !== 'handoff' && taskFilter !== 'done' && !getAgent(taskFilter)) taskFilter = 'all';
+      const filters = [{id:'all',l:'الكل'}, ...list.map(a=>({id:a.id,l:a.name})), {id:'handoff',l:'جاهز للتسليم'}, {id:'done',l:'مكتمل'}];
       document.getElementById('taskFilterRow').innerHTML = filters.map(f =>
-        `<button class="chip ${taskFilter===f.id?'active':''}" onclick="taskFilter='${f.id}';renderTasks()">${f.l}</button>`
+        `<button class="chip ${taskFilter===f.id?'active':''}" onclick="taskFilter='${esc(f.id)}';renderTasks()">${esc(f.l)}</button>`
       ).join('');
-      document.getElementById('taskStatsBar').innerHTML = Object.values(AGENTS).map(a =>
-        `<button class="stat-box" onclick="taskFilter='${a.id}';renderTasks()">
-          <div class="lbl"><span class="status-dot dot-${a.id}"></span>${a.name}</div>
+      const openTotal = state.tasks.filter(t => t.status !== 'done').length;
+      document.getElementById('taskStatsBar').innerHTML = [
+        `<button class="stat-box" onclick="taskFilter='all';renderTasks()"><div class="lbl">الكل (مفتوح)</div><div class="num">${openTotal}</div></button>`,
+        ...list.map(a => `<button class="stat-box" onclick="taskFilter='${esc(a.id)}';renderTasks()">
+          <div class="lbl"><span class="status-dot" style="background:${esc(a.color)}"></span>${esc(a.name)}</div>
           <div class="num">${state.tasks.filter(t=>t.agent===a.id&&t.status!=='done').length}</div>
-        </button>`
-      ).join('');
+        </button>`)
+      ].join('');
       const items = state.tasks.filter(t => taskFilter==='all' || t.agent===taskFilter || t.status===taskFilter);
       document.getElementById('taskList').innerHTML = items.map(t => {
-        const a = AGENTS[t.agent] || AGENTS.muse, nxt = AGENTS[a.next], st = ST[t.status] || ST.todo;
+        const a = getAgent(t.agent) || allAgents()[0], nxt = nextAgentOf(a.id), st = ST[t.status] || ST.todo;
         return `<article class="card">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
             <div style="min-width:0">
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px">
-                <span class="badge tint-${a.id}">${a.name}</span>
-                <button class="badge ${st.cls}" onclick="cycleTask('${t.id}')">${st.label}</button>
+                <span class="badge badge-tint" style="--c:${esc(a.color)}">${esc(a.name)}</span>
+                <button class="badge ${st.cls}" onclick="cycleTask('${esc(t.id)}')">${st.label}</button>
               </div>
               <strong class="${t.status==='done'?'done-text':''}" style="font-size:13px">${esc(t.title)}</strong>
             </div>
             <div style="display:flex;gap:4px">
-              <button class="icon-btn" onclick="openTaskSheet('${t.id}')">✎</button>
-              <button class="icon-btn" style="color:var(--err)" onclick="delTask('${t.id}')">✕</button>
+              <button class="icon-btn" onclick="openTaskSheet('${esc(t.id)}')">✎</button>
+              <button class="icon-btn" style="color:var(--err)" onclick="delTask('${esc(t.id)}')">✕</button>
             </div>
           </div>
           ${t.notes ? `<p class="muted" style="margin:0">${esc(t.notes)}</p>` : ''}
           <div class="grid-2" style="padding-top:6px;border-top:1px solid var(--border)">
-            <button class="btn btn-sec" style="min-height:36px" onclick="handoffTask('${t.id}')">سلّم إلى ${nxt.name} ←</button>
-            <button class="btn btn-out" style="min-height:36px" onclick="copyText('${esc(t.title).replace(/'/g,'')}', 'تم نسخ المهمة')">نسخ</button>
+            <button class="btn btn-sec" style="min-height:36px" onclick="handoffTask('${esc(t.id)}')">سلّم إلى ${esc(nxt.name)} ←</button>
+            <button class="btn btn-out" style="min-height:36px" onclick="copyText(state.tasks.find(x=>x.id==='${esc(t.id)}').title, 'تم نسخ المهمة')">نسخ</button>
           </div>
         </article>`;
       }).join('') || `<div class="card muted" style="text-align:center">مفيش مهام في الفلتر ده</div>`;
     }
     function openTaskSheet(id = null) {
-      editTaskId = id; const t = id ? state.tasks.find(x => x.id === id) : null;
+      editTaskId = id; populateAgentSelects();
+      const t = id ? state.tasks.find(x => x.id === id) : null;
       document.getElementById('taskSheetTitle').textContent = t ? 'تعديل المهمة' : 'مهمة مشتركة جديدة';
       document.getElementById('taskTitleInput').value = t ? t.title : '';
       document.getElementById('taskNotesInput').value = t ? t.notes : '';
-      document.getElementById('taskAgentInput').value = t ? t.agent : 'muse';
+      document.getElementById('taskAgentInput').value = (t && getAgent(t.agent)) ? t.agent : allAgents()[0].id;
       document.getElementById('taskStatusInput').value = t ? t.status : 'todo';
       document.getElementById('taskPostToChat').checked = !t;
       document.getElementById('taskSheet').classList.remove('hidden');
@@ -668,8 +764,9 @@
       else {
         state.tasks.unshift({ id:'t_'+Date.now(), ...p });
         if (document.getElementById('taskPostToChat').checked) {
+          const ag = getAgent(p.agent) || allAgents()[0];
           const now = Date.now();
-          state.messages.push({ id:'m_t_'+now, sender:'user', target:p.agent, text:`مهمة جديدة لـ @${AGENTS[p.agent].name}: ${p.title}${p.notes?'\n'+p.notes:''}`, time:new Date(now).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}), ts:now });
+          state.messages.push({ id:'m_t_'+now, sender:'user', target:ag.id, text:`مهمة جديدة لـ @${ag.name}: ${p.title}${p.notes?'\n'+p.notes:''}`, time:new Date(now).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}), ts:now });
         }
       }
       persist(); closeSheet('taskSheet'); renderTasks(); toast('تم حفظ المهمة');
@@ -677,13 +774,16 @@
     function cycleTask(id) {
       const t = state.tasks.find(x => x.id === id); if (!t) return;
       t.status = (ST[t.status]||ST.todo).next;
-      if (t.status === 'done') state.messages.push({ id:'m_s_'+Date.now(), sender:'system', target:'all', text:`✅ اكتملت مهمة «${t.title}» (${AGENTS[t.agent].name})`, ts:Date.now() });
+      if (t.status === 'done') {
+        const ag = getAgent(t.agent) || { name: t.agent };
+        state.messages.push({ id:'m_s_'+Date.now(), sender:'system', target:'all', text:`✅ اكتملت مهمة «${t.title}» (${ag.name})`, ts:Date.now() });
+      }
       persist(); renderTasks();
     }
     function delTask(id) { state.tasks = state.tasks.filter(x => x.id !== id); persist(); renderTasks(); }
     function handoffTask(id) {
       const t = state.tasks.find(x => x.id === id); if (!t) return;
-      const from = AGENTS[t.agent], to = AGENTS[from.next];
+      const from = getAgent(t.agent) || allAgents()[0], to = nextAgentOf(from.id);
       t.agent = to.id; t.status = 'handoff';
       const now = Date.now();
       state.messages.push({ id:'m_h_'+now, sender:from.id, target:to.id, text:`سلّمت مهمة «${t.title}» إلى @${to.name}.`, time:new Date(now).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}), ts:now });
@@ -691,38 +791,118 @@
       copyText(`[تسليم مهمة: ${from.name} ← ${to.name}]\n${t.title}\n${t.notes||''}`, `اتسلّمت لـ ${to.name} واتكتبت في الجروب`);
     }
 
+    /* ---------- TAB 3: AGENTS & ADD CUSTOM APP ---------- */
     function renderAgents() {
-      document.getElementById('agentGrid').innerHTML = Object.values(AGENTS).map(a =>
+      const list = allAgents();
+      const cards = list.map(a =>
         `<div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <div class="avatar tint-${a.id}" style="width:36px;height:36px;font-size:14px">${a.init}</div>
-            <span class="muted">${state.tasks.filter(t=>t.agent===a.id&&t.status!=='done').length} مهام</span>
+            <div class="avatar" style="--c:${esc(a.color)};width:36px;height:36px;font-size:13px">${esc(a.init)}</div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span class="muted">${state.tasks.filter(t=>t.agent===a.id&&t.status!=='done').length} مهام</span>
+              ${!a.builtin ? `<button class="icon-btn" style="width:26px;height:26px;color:var(--err);font-size:11px" onclick="deleteCustomApp('${esc(a.id)}')" title="حذف التطبيق">✕</button>` : ''}
+            </div>
           </div>
-          <div><strong style="font-size:14px">${a.name}</strong><p class="muted" style="margin:2px 0 0">${a.role}</p></div>
+          <div><strong style="font-size:14px">${esc(a.name)}</strong><p class="muted" style="margin:2px 0 0">${esc(a.role || 'تطبيق مخصّص')}</p></div>
           <div class="grid-2">
             <a class="btn btn-sec" style="min-height:34px" href="${esc(safeUrl(state.links[a.id]||a.url))}" target="_blank" rel="noopener">افتح</a>
-            <button class="btn btn-out" style="min-height:34px" onclick="copyJoin('${a.id}')">أمر الربط</button>
+            <button class="btn btn-out" style="min-height:34px" onclick="copyJoin('${esc(a.id)}')">أمر الربط</button>
           </div>
         </div>`
-      ).join('');
+      );
+      cards.push(
+        `<button type="button" class="card add-card" onclick="openAddAppSheet()">
+          <span style="font-size:24px;line-height:1;color:var(--text)">+</span>
+          <strong>إضافة تطبيق جديد</strong>
+          <span class="muted">ChatGPT · Gemini · أي تطبيق</span>
+        </button>`
+      );
+      document.getElementById('agentGrid').innerHTML = cards.join('');
       document.getElementById('sharedContextInput').value = state.sharedContext || '';
       document.getElementById('snippetList').innerHTML = state.snippets.map(s =>
         `<div class="card">
-          <div style="display:flex;justify-content:space-between"><strong>${esc(s.title)}</strong><button style="color:var(--err);font-size:12px" onclick="state.snippets=state.snippets.filter(x=>x.id!=='${s.id}');persist();renderAgents()">حذف</button></div>
+          <div style="display:flex;justify-content:space-between"><strong>${esc(s.title)}</strong><button style="color:var(--err);font-size:12px" onclick="state.snippets=state.snippets.filter(x=>x.id!=='${esc(s.id)}');persist();renderAgents()">حذف</button></div>
           <p class="muted" style="margin:0">${esc(s.body)}</p>
           <div class="grid-2">
-            <button class="btn btn-sec" style="min-height:34px" onclick="useSnip('${s.id}')">أرسل للجروب</button>
-            <button class="btn btn-out" style="min-height:34px" onclick="copyText(state.snippets.find(x=>x.id==='${s.id}').body)">نسخ</button>
+            <button class="btn btn-sec" style="min-height:34px" onclick="useSnip('${esc(s.id)}')">أرسل للجروب</button>
+            <button class="btn btn-out" style="min-height:34px" onclick="copyText(state.snippets.find(x=>x.id==='${esc(s.id)}').body)">نسخ</button>
           </div>
         </div>`
       ).join('');
     }
-    function copyJoin(id) {
-      const a = AGENTS[id];
-      const note = state.gh.repo ? `المستودع الخاص: ${state.gh.repo} (${state.gh.path})` : 'ملف المزامنة: GROUP_CHAT.md';
-      copyText(`أنت ${a.name} ضمن فريق واحد: Muse وAntigravity وInstinct وCue.\nدورك: ${a.role}.\n${note}\nاقرأ المهام الموجهة لـ @${a.name} واكتب ردّك المختصر للجروب بدون وضع أي كلمات مرور.`, `تم نسخ أمر ${a.name}`);
+
+    function openAddAppSheet() {
+      document.getElementById('newAppName').value = '';
+      document.getElementById('newAppRole').value = '';
+      document.getElementById('newAppUrl').value = '';
+      document.getElementById('newAppWebhook').value = '';
+      pickedColor = PALETTE[state.customAgents.length % PALETTE.length === 0 ? 5 : (5 + state.customAgents.length) % PALETTE.length];
+      renderColorPicker();
+      document.getElementById('appSheet').classList.remove('hidden');
     }
-    function openSnippetSheet() { document.getElementById('snippetTitleInput').value=''; document.getElementById('snippetBodyInput').value=''; document.getElementById('snippetSheet').classList.remove('hidden'); }
+
+    function renderColorPicker() {
+      document.getElementById('colorPicker').innerHTML = PALETTE.map(c =>
+        `<button type="button" class="swatch ${pickedColor===c?'selected':''}" style="background:${c}" onclick="pickedColor='${c}';renderColorPicker()" aria-label="${c}"></button>`
+      ).join('');
+    }
+
+    function makeInitials(name) {
+      const clean = name.trim();
+      const words = clean.split(/\s+/);
+      if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+      return clean.slice(0, 2).toUpperCase();
+    }
+
+    function saveNewApp() {
+      const name = document.getElementById('newAppName').value.trim();
+      const role = document.getElementById('newAppRole').value.trim() || 'مساعد / تطبيق مخصّص';
+      const url = document.getElementById('newAppUrl').value.trim();
+      const webhook = document.getElementById('newAppWebhook').value.trim();
+      if (!name) return toast('اكتب اسم التطبيق الأول');
+      if (!url) return toast('حط رابط التطبيق (مثلاً https://chatgpt.com)');
+      const id = 'app_' + Date.now();
+      const newApp = { id, name, ar:'', init:makeInitials(name), role, url:safeUrl(url), color:pickedColor, builtin:false };
+      state.customAgents.push(newApp);
+      state.links[id] = newApp.url;
+      state.webhooks[id] = webhook;
+      state.messages.push({ id:'m_add_'+Date.now(), sender:'system', target:'all', text:`➕ انضم تطبيق «${name}» للجروب`, ts:Date.now() });
+      persist();
+      closeSheet('appSheet');
+      renderAgents();
+      if (activeTab === 'sync') renderSync();
+      toast(`تمت إضافة ${name} للجروب`);
+    }
+
+    function deleteCustomApp(id) {
+      const a = getAgent(id);
+      if (!a || a.builtin) return;
+      state.customAgents = state.customAgents.filter(x => x.id !== id);
+      delete state.links[id];
+      delete state.webhooks[id];
+      state.messages.push({ id:'m_del_'+Date.now(), sender:'system', target:'all', text:`تمت إزالة «${a.name}» من الجروب`, ts:Date.now() });
+      if (chatFilter === id) chatFilter = 'all';
+      if (target === id) target = 'all';
+      if (sender === id) sender = 'user';
+      if (taskFilter === id) taskFilter = 'all';
+      persist();
+      renderAgents();
+      if (activeTab === 'sync') renderSync();
+      toast(`تم حذف ${a.name}`);
+    }
+
+    function copyJoin(id) {
+      const a = getAgent(id); if (!a) return;
+      const names = allAgents().map(x => x.name).join(' و');
+      const note = state.gh.repo ? `المستودع الخاص: ${state.gh.repo} (${state.gh.path})` : 'ملف المزامنة: GROUP_CHAT.md';
+      copyText(`أنت ${a.name} ضمن فريق واحد: ${names}.\nدورك: ${a.role}.\n${note}\nاقرأ المهام الموجهة لـ @${a.name} واكتب ردّك المختصر للجروب بدون وضع أي كلمات مرور.`, `تم نسخ أمر ${a.name}`);
+    }
+    function openSnippetSheet() {
+      populateAgentSelects();
+      document.getElementById('snippetTitleInput').value='';
+      document.getElementById('snippetBodyInput').value='';
+      document.getElementById('snippetSheet').classList.remove('hidden');
+    }
     function saveSnippet() {
       const title = document.getElementById('snippetTitleInput').value.trim(), body = document.getElementById('snippetBodyInput').value.trim();
       if (!title || !body) return toast('اكتب الاسم والنص');
@@ -731,38 +911,53 @@
     }
     function useSnip(id) {
       const s = state.snippets.find(x => x.id === id); if (!s) return;
-      sender = 'user'; target = s.agent || 'all';
+      sender = 'user'; target = (s.agent && (s.agent==='all' || getAgent(s.agent))) ? s.agent : 'all';
       document.getElementById('chatInput').value = s.body; switchTab('chat'); autoGrow(document.getElementById('chatInput'));
     }
 
+    /* ---------- TAB 4: SYNC ---------- */
     function renderSync() {
       document.getElementById('ghRepo').value = state.gh.repo || '';
       document.getElementById('ghBranch').value = state.gh.branch || 'main';
       document.getElementById('ghPath').value = state.gh.path || 'GROUP_CHAT.md';
       document.getElementById('ghToken').value = state.gh.token || '';
-      document.getElementById('agentSettingsRows').innerHTML = Object.values(AGENTS).map(a =>
+      document.getElementById('agentSettingsRows').innerHTML = allAgents().map(a =>
         `<div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px">
-          <strong style="font-size:12px">${a.name} (${a.ar})</strong>
-          <input id="lnk_${a.id}" class="field mono" value="${esc(state.links[a.id]||a.url)}" placeholder="رابط الفتح" />
-          <input id="wh_${a.id}" class="field mono" value="${esc(state.webhooks[a.id]||'')}" placeholder="Webhook URL (اختياري)" />
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong style="font-size:12px;display:flex;align-items:center;gap:6px"><span class="status-dot" style="background:${esc(a.color)}"></span>${esc(a.name)}${a.ar?' ('+esc(a.ar)+')':''}</strong>
+            ${!a.builtin ? `<button style="color:var(--err);font-size:11px;font-weight:700" onclick="deleteCustomApp('${esc(a.id)}')">حذف</button>` : ''}
+          </div>
+          <input id="lnk_${esc(a.id)}" class="field mono" value="${esc(state.links[a.id]||a.url)}" placeholder="رابط الفتح" />
+          <input id="wh_${esc(a.id)}" class="field mono" value="${esc(state.webhooks[a.id]||'')}" placeholder="Webhook URL (اختياري)" />
         </div>`
       ).join('');
-      updateBadges();
+      updateHeader();
     }
     function saveGitHubConfig() {
       state.gh = { repo:document.getElementById('ghRepo').value.trim(), branch:document.getElementById('ghBranch').value.trim()||'main', path:document.getElementById('ghPath').value.trim()||'GROUP_CHAT.md', token:document.getElementById('ghToken').value.trim() };
       persist(); toast('تم حفظ إعدادات GitHub');
     }
     function saveAgentSettings() {
-      Object.keys(AGENTS).forEach(id => { state.links[id] = document.getElementById('lnk_'+id).value.trim() || AGENTS[id].url; state.webhooks[id] = document.getElementById('wh_'+id).value.trim(); });
+      allAgents().forEach(a => {
+        const lEl = document.getElementById('lnk_'+a.id), wEl = document.getElementById('wh_'+a.id);
+        if (lEl) state.links[a.id] = lEl.value.trim() || a.url;
+        if (wEl) state.webhooks[a.id] = wEl.value.trim();
+      });
       persist(); toast('تم الحفظ');
     }
     function buildMarkdown() {
-      const lines = ['# جروب الوكلاء — Muse · Antigravity · Instinct · Cue', '', '## السياق المشترك', state.sharedContext || '', '', '## المهام'];
-      state.tasks.forEach(t => lines.push(`- [${t.status==='done'?'x':' '}] **${t.title}** — \`${AGENTS[t.agent].name}\` (${(ST[t.status]||ST.todo).label})${t.notes?'\n  - '+t.notes:''}`));
+      const names = allAgents().map(a => a.name).join(' · ');
+      const lines = [`# وكلاء ROKA — ${names}`, '', '## السياق المشترك', state.sharedContext || '', '', '## المهام'];
+      state.tasks.forEach(t => {
+        const ag = getAgent(t.agent) || { name: t.agent };
+        lines.push(`- [${t.status==='done'?'x':' '}] **${t.title}** — \`${ag.name}\` (${(ST[t.status]||ST.todo).label})${t.notes?'\n  - '+t.notes:''}`);
+      });
       lines.push('', '## المحادثة');
-      state.messages.forEach(m => lines.push(m.sender==='system' ? `- _${m.text}_` : `- **${m.sender==='user'?'أنت':AGENTS[m.sender].name}** (${m.time||''}): ${m.text.replace(/\n/g,' ')}`));
-      lines.push('', '<!-- AGENTS_GROUP_HUB_JSON', JSON.stringify({ sharedContext:state.sharedContext, tasks:state.tasks, messages:state.messages, snippets:state.snippets }), '-->');
+      state.messages.forEach(m => {
+        const who = m.sender==='user' ? 'أنت' : (getAgent(m.sender)?.name || m.sender);
+        lines.push(m.sender==='system' ? `- _${m.text}_` : `- **${who}** (${m.time||''}): ${m.text.replace(/\n/g,' ')}`);
+      });
+      lines.push('', '<!-- AGENTS_GROUP_HUB_JSON', JSON.stringify({ customAgents:state.customAgents, links:state.links, sharedContext:state.sharedContext, tasks:state.tasks, messages:state.messages, snippets:state.snippets }), '-->');
       return lines.join('\n');
     }
     const copyGroupMarkdown = () => copyText(buildMarkdown(), 'تم نسخ GROUP_CHAT.md');
@@ -781,8 +976,17 @@
           if (!r.ok) throw new Error('HTTP ' + r.status);
           const txt = fromB64((await r.json()).content);
           const m = txt.match(/<!-- AGENTS_GROUP_HUB_JSON\n([\s\S]*?)\n-->/);
-          if (m) { const p = JSON.parse(m[1]); Object.assign(state, { sharedContext:p.sharedContext??state.sharedContext, tasks:p.tasks||state.tasks, messages:p.messages||state.messages, snippets:p.snippets||state.snippets }); }
-          else state.sharedContext = txt;
+          if (m) {
+            const p = JSON.parse(m[1]);
+            Object.assign(state, {
+              customAgents: Array.isArray(p.customAgents) ? p.customAgents : state.customAgents,
+              links: { ...state.links, ...(p.links||{}) },
+              sharedContext: p.sharedContext ?? state.sharedContext,
+              tasks: p.tasks || state.tasks,
+              messages: p.messages || state.messages,
+              snippets: p.snippets || state.snippets
+            });
+          } else state.sharedContext = txt;
           persist(); el.textContent = 'تم السحب بنجاح.'; toast('تم السحب');
         } else {
           const sha = r.ok ? (await r.json()).sha : undefined;
@@ -805,21 +1009,11 @@
       r.readAsText(f);
     }
     function resetDemo() { const gh = state.gh; state = defaults(); state.gh = gh; persist(); switchTab(activeTab); toast('تمت إعادة الضبط'); }
-    function updateBadges() {
-      const open = state.tasks.filter(t => t.status !== 'done').length;
-      const b = document.getElementById('tasksNavBadge');
-      b.textContent = open; b.classList.toggle('hidden', open === 0);
-      const ok = !!(state.gh.repo && state.gh.token);
-      document.getElementById('syncDot').classList.toggle('on', ok);
-      document.getElementById('syncLabel').textContent = ok ? 'GitHub' : 'محلي';
-      const gb = document.getElementById('ghBadge');
-      if (gb) { gb.textContent = ok ? 'جاهز' : 'غير مربوط'; gb.className = 'badge ' + (ok ? 'st-done' : 'st-todo'); }
-    }
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js').then(reg => reg.update()).catch(() => {});
     }
-    updateBadges();
+    updateHeader();
     switchTab('chat');
   </script>
 </body>

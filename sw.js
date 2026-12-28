@@ -1,4 +1,4 @@
-const CACHE_NAME = 'agents-group-pwa-v1';
+const CACHE_NAME = 'agents-group-pwa-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -28,11 +28,11 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== location.origin) return;
   event.respondWith(
     caches.match(event.request).then((cached) =>
-      cached || fetch(event.request).then((res) => {
+      fetch(event.request).then((res) => {
         const clone = res.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         return res;
-      }).catch(() => caches.match('./index.html'))
+      }).catch(() => cached || caches.match('./index.html'))
     )
   );
 });
